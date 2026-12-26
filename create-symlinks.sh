@@ -21,6 +21,7 @@ ln -sfT "$CLOUD/native/postfix" /etc/postfix
 ln -sfT "$CLOUD/native/spamassassin" /etc/spamassassin
 
 ln -sfT "$CLOUD/bash/.bashrc" /root/.bashrc
+ln -sfT "$CLOUD/native/ssh/authorized_keys" /root/.ssh/authorized_keys
 ln -sfT "$CLOUD/scripts" /root/scripts
 ln -sfT "$CLOUD/scripts/deploy-all.sh" /root/deploy-all.sh
 ln -sfT "$CLOUD/scripts/update.sh" /root/update.sh
