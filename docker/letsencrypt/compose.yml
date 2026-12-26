@@ -1,0 +1,50 @@
+services:
+  certbot-fabian-feichter:
+    image: certbot/dns-digitalocean:${CERTBOT_DIGITALOCEAN_DNS_VERSION}
+    container_name: certbot-fabian-feichter
+    volumes:
+      - /etc/letsencrypt:/etc/letsencrypt
+      - /var/lib/letsencrypt:/var/lib/letsencrypt
+      - /var/log/letsencrypt:/var/log/letsencrypt
+      - ./cli.ini:/etc/letsencrypt/cli.ini:ro
+      - ../vault/rendered/letsencrypt/do.ini:/do.ini:ro
+    environment:
+      TZ: Europe/Vienna
+    command: >
+      certonly
+        --dns-digitalocean
+        --dns-digitalocean-credentials /do.ini
+        --cert-name fabian-feichter.at
+        --renew-with-new-domains
+        -d fabian-feichter.at
+        -d cloud.fabian-feichter.at
+        -d database.fabian-feichter.at
+        -d mta.fabian-feichter.at
+        -d registry.fabian-feichter.at
+        -d money2.fabian-feichter.at
+        -d food.fabian-feichter.at
+        -d dns.fabian-feichter.at
+        -d imap.fabian-feichter.at
+        -d smtp.fabian-feichter.at
+        -d iam.fabian-feichter.at
+        -d office.fabian-feichter.at
+        -d secrets.fabian-feichter.at
+
+  certbot-reparieren-statt-wegwerfen:
+    image: certbot/dns-digitalocean:${CERTBOT_DIGITALOCEAN_DNS_VERSION}
+    container_name: certbot-reparieren-statt-wegwerfen
+    volumes:
+      - /etc/letsencrypt:/etc/letsencrypt
+      - /var/lib/letsencrypt:/var/lib/letsencrypt
+      - /var/log/letsencrypt:/var/log/letsencrypt
+      - ./cli.ini:/etc/letsencrypt/cli.ini:ro
+      - ../vault/rendered/letsencrypt/do.ini:/do.ini:ro
+    environment:
+      TZ: Europe/Vienna
+    command: >
+      certonly
+        --dns-digitalocean
+        --dns-digitalocean-credentials /do.ini
+        --cert-name reparieren-statt-wegwerfen.at
+        --renew-with-new-domains
+        -d reparieren-statt-wegwerfen.at

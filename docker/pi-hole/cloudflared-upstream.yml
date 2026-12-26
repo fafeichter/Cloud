@@ -1,0 +1,14 @@
+services:
+  pi-hole-upstream-dns-common:
+    image: cloudflare/cloudflared:${CLOUDFLARED_VERSION}
+    restart: always
+    command: proxy-dns
+    environment:
+      TUNNEL_DNS_PORT: 5053
+      TUNNEL_DNS_ADDRESS: "0.0.0.0"
+      TUNNEL_METRICS: 0.0.0.0:20241
+    healthcheck:
+      test: [ "CMD", "cloudflared", "--version" ]
+      interval: 3s
+      timeout: 5s
+      retries: 3

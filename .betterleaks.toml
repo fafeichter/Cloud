@@ -1,0 +1,25 @@
+[extend]
+useDefault = true
+
+# The default rules do not find passwords in PHP arrays, e.g. $CONF['database_password'] = 'value';
+[[rules]]
+id = "php-array-password"
+description = "Hardcoded password in a PHP array"
+regex = '''(?i)\[\s*['"][\w.-]*(?:password|passwd|secret|token|api_?key)['"]\s*\]\s*=\s*['"]([^'"\r\n]{4,})['"]'''
+keywords = ["password", "passwd", "secret", "token", "api_key", "apikey"]
+
+# The default rules miss some passwords with brackets in .env files, compose files and in the configs of the services.
+# Placeholders of Vault ({{ ... }}) and variables (${...}) are allowed.
+[[rules]]
+id = "config-file-password"
+description = "Hardcoded password in a config file"
+regex = '''(?im)^[ \t]*[\w.-]*(?:password|passwd|secret|token|api_?key)[ \t]*[=:][ \t]*['"]?([^\s'"{$][^\s'"]{5,})['"]?[ \t]*$'''
+path = '''\.(?:env|ini|ya?ml)$|(?:^|/)native/'''
+keywords = ["password", "passwd", "secret", "token", "api_key", "apikey"]
+
+# The default rules do not find password hashes, e.g. from htpasswd
+[[rules]]
+id = "bcrypt-hash"
+description = "Bcrypt password hash"
+regex = '''\$2[abxy]\$\d{2}\$[./A-Za-z0-9]{53}'''
+keywords = ["$2a$", "$2b$", "$2x$", "$2y$"]

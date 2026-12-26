@@ -1,0 +1,62 @@
+services:
+  redis:
+    image: redis:${REDIS_VERSION}
+    container_name: food-redis
+    restart: always
+    environment:
+      TZ: Europe/Vienna
+    volumes:
+      - ./data:/data
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 3s
+      timeout: 5s
+      retries: 3
+
+  flaresolverr:
+    image: flaresolverr/flaresolverr:${FLARESOLVERR_VERSION}
+    container_name: food-flaresolverr
+    restart: always
+    environment:
+      TZ: Europe/Vienna
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8191/health" ]
+      interval: 3s
+      timeout: 10s
+      retries: 3
+
+  flaresolverr-init:
+    image: dhi.io/curl:${CURL_VERSION}
+    container_name: food-flaresolverr-init
+    depends_on:
+      flaresolverr:
+        condition: service_healthy
+    command: >
+      -L -X POST http://flaresolverr:8191/v1
+      -H "Content-Type: application/json"
+      -d '{"cmd": "sessions.create", "session": "baburu_session"}'
+
+  aau-food:
+    image: registry.fabian-feichter.at/food:${FOOD_VERSION}
+    container_name: food
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      TZ: Europe/Vienna
+      FOOD_ENV: ${FOOD_ENV}
+      FOOD_LOG_LEVEL: ${FOOD_LOG_LEVEL}
+      FOOD_REDIS_HOST: redis
+      FOOD_FLARESOLVERR_HOST: flaresolverr
+      FOOD_OPENAI_API_KEY: ${FOOD_OPENAI_API_KEY:?missing}
+      FOOD_FORCE_SYNC_ON_STARTUP: ${FOOD_FORCE_SYNC_ON_STARTUP}
+    healthcheck:
+      test: [ "CMD-SHELL", "wget --header='X-Healthcheck: true' -q --spider http://127.0.0.1:3000/ || exit 1" ]
+      interval: 3s
+      timeout: 10s
+      retries: 3
+    depends_on:
+      redis:
+        condition: service_healthy
+      flaresolverr-init:
+        condition: service_completed_successfully

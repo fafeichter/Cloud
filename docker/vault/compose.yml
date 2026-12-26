@@ -1,0 +1,32 @@
+services:
+  vault:
+    image: hashicorp/vault:${VAULT_VERSION}
+    container_name: vault
+    restart: always
+    # The agent needs root to write the rendered files, the server itself runs as the user "vault"
+    user: root
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        while true; do vault agent -config=/vault/agent/agent.hcl; sleep 10; done &
+        sh /vault/agent/unseal.sh &
+        exec docker-entrypoint.sh server
+    ports:
+      - "8200:8200"
+    environment:
+      VAULT_ADDR: http://127.0.0.1:8200
+      SKIP_SETCAP: "true"
+      TZ: Europe/Vienna
+    healthcheck:
+      # Exits with 0 only if Vault is unsealed
+      test: [ "CMD-SHELL", "vault status > /dev/null || exit 1" ]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    volumes:
+      - ./config:/vault/config:ro
+      - ./agent:/vault/agent:ro
+      - ./auth:/vault/auth:ro
+      - ./data:/vault/file
+      - ./rendered:/rendered

@@ -1,0 +1,14 @@
+services:
+  reparieren-statt-wegwerfen:
+    image: registry.fabian-feichter.at/reparieren-statt-wegwerfen:${REPARIEREN_STATT_WEGWERFEN_VERSION}
+    container_name: reparieren-statt-wegwerfen
+    restart: always
+    ports:
+      - "6000:80"
+    environment:
+      TZ: Europe/Vienna
+    healthcheck:
+      test: [ "CMD-SHELL", "curl -f http://127.0.0.1/ || exit 1" ]
+      interval: 3s
+      timeout: 10s
+      retries: 3

@@ -1,0 +1,22 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = false
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+
+# Configs of Debian packages keep the format of their origin
+[{bash,native}/**]
+indent_style = unset
+indent_size = unset
+trim_trailing_whitespace = unset
+
+# Cron ignores files without a newline at the end
+[native/cron/**]
+insert_final_newline = true

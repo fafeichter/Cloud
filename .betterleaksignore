@@ -1,0 +1,11 @@
+# SHA-256 hashes of values that are not secrets
+
+# Example passwords in the comments of native/dovecot/conf.d/auth-sql.conf.ext
+a593942cb7ea9ffcd8ccf2f0fa23c338e23bfecd9a3e508dfc0bcf07501ead08
+6d62c5a229ba310c81e9e3dc374ee8b37e535d222b0bb87f5c9cd79c4987a769
+
+# IDs in docker/keycloak/import
+2b57fc0ed4b31bbb34c416ac131e3858aa062e00cf857985f517f3e7b8b155a9
+e8d96778b72d9b43d1e104632207cc537d54b1c94d7f5bcabd4a90afa80c6ead
+ae545c2b8a7f1ecb5a2ebe5ff81d22add9bfcdf58fee6a24d6b18fb9152192c8
+45a1ac76d43a81bfb199a27ca321145b394819b1696c5ede918bd9b848d49980

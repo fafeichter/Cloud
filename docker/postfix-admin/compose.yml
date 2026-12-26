@@ -1,0 +1,34 @@
+services:
+  postfix-admin:
+    image: postfixadmin:${POSTFIX_ADMIN_VERSION}
+    container_name: postfix-admin
+    restart: always
+    ports:
+      - "6900:80"
+    environment:
+      TZ: Europe/Vienna
+      POSTFIXADMIN_SETUP_PASSWORD: ${POSTFIX_ADMIN_SETUP_PASSWORD:?missing}
+      POSTFIXADMIN_ADMIN_EMAIL: ${POSTFIX_ADMIN_EMAIL:?missing}
+      POSTFIXADMIN_ADMIN_SMTP_PASSWORD: ${POSTFIX_ADMIN_SMTP_PASSWORD:?missing}
+      POSTFIXADMIN_DB_TYPE: mysqli
+      POSTFIXADMIN_DB_HOST: 172.22.0.100
+      POSTFIXADMIN_DB_PORT: 3306
+      POSTFIXADMIN_DB_USER: ${POSTFIX_ADMIN_DB_USERNAME:?missing}
+      POSTFIXADMIN_DB_NAME: ${POSTFIX_ADMIN_DB_NAME:?missing}
+      POSTFIXADMIN_DB_PASSWORD: ${POSTFIX_ADMIN_DB_PASSWORD:?missing}
+      POSTFIXADMIN_ENCRYPT: md5
+      POSTFIXADMIN_SMTP_SERVER: smtp.fabian-feichter.at
+      POSTFIXADMIN_SMTP_PORT: 465
+    healthcheck:
+      test: [ "CMD-SHELL", "curl -f http://127.0.0.1/login.php || exit 1" ]
+      interval: 3s
+      timeout: 10s
+      retries: 3
+    volumes:
+      - ./config/config.local.php:/var/www/html/config.local.php
+    networks:
+      - mysql_database
+
+networks:
+  mysql_database:
+    external: true

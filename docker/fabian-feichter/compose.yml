@@ -1,0 +1,26 @@
+services:
+  fabian-feichter:
+    image: wordpress:${WORDPRESS_VERSION}
+    container_name: fabian-feichter
+    restart: always
+    ports:
+      - "5400:80"
+    environment:
+      WORDPRESS_DB_HOST: 172.22.0.100
+      WORDPRESS_DB_USER: ${WORDPRESS_DB_USERNAME:?missing}
+      WORDPRESS_DB_PASSWORD: ${WORDPRESS_DB_PASSWORD:?missing}
+      WORDPRESS_DB_NAME: ${WORDPRESS_DB_NAME:?missing}
+      TZ: Europe/Vienna
+    healthcheck:
+      test: [ "CMD-SHELL", "curl -sI http://127.0.0.1/ || exit 1" ]
+      interval: 3s
+      timeout: 10s
+      retries: 3
+    volumes:
+      - ./html:/var/www/html
+    networks:
+      - mysql_database
+
+networks:
+  mysql_database:
+    external: true

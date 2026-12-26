@@ -1,0 +1,11 @@
+export MAIL_TO=root@fabian-feichter.at
+export MAIL_HEADER='Content-Type:text/html;charset=UTF-8'
+
+export TEXT_PRIMARY=#007bfd
+export TEXT_SECONDARY=#6c757d
+export TEXT_SUCCESS=#28a745
+export TEXT_DANGER=#dc3545
+export TEXT_WARNING=#ffc107
+export TEXT_INFO=#17a2b8
+
+export BACKGROUND_LIGHT=#f8f9fa

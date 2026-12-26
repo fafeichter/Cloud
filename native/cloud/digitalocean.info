@@ -1,0 +1,7 @@
+import_url:   https://cdimage.debian.org/cdimage/openstack/current-9/debian-9-20170620-openstack-amd64.qcow2
+import_date:  2017-06-20
+distribution: Debian
+release:      9.0
+codename:     stretch
+build_arch:   amd64
+build_tag:    c2c1a50c-499a-44d3-b937-8052a4c20519

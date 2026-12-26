@@ -1,0 +1,1 @@
+export DOCKER_COMPOSE_DEPLOYMENTS_DIRECTORY=/cloud/docker/

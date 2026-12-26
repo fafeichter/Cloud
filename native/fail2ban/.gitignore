@@ -1,0 +1,9 @@
+action.d/
+fail2ban.conf
+filter.d/
+jail.conf
+jail.d/
+paths-common.conf
+paths-debian.conf
+paths-opensuse.conf
+paths-arch.conf

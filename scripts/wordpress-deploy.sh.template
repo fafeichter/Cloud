@@ -1,0 +1,17 @@
+#!/bin/bash
+
+# ========================================
+# Deploys the Fabian Feichter application.
+# =======================================
+
+. /cloud/scripts/utils/includes.sh
+
+readonly APPLICATION="Fabian Feichter"
+readonly CONFIG_DIRECTORY="/fabian-feichter"
+readonly APP_URL="https://fabian-feichter.at"
+
+deploy_docker_app "$CONFIG_DIRECTORY"
+
+send_deploy_success_mail "$APPLICATION" "$APP_URL"
+
+exit 0

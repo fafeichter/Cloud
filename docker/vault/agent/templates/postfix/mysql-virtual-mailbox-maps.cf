@@ -1,0 +1,8 @@
+{{ with secret "secrets/data/services/mail" -}}
+hosts = 172.22.0.100
+user = {{ .Data.data.DB_USERNAME }}
+password = {{ .Data.data.DB_PASSWORD }}
+dbname = {{ .Data.data.DB_NAME }}
+query = SELECT maildir FROM mailbox WHERE username='%s' AND active = '1'
+
+{{ end -}}

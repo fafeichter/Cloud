@@ -1,0 +1,11 @@
+apache2
+dovecot
+postfix
+spamd
+fail2ban
+docker
+cron
+ssh
+do-agent
+opendkim
+cloud-init
