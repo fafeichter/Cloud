@@ -20,6 +20,7 @@ services:
       SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER-URI: https://iam.fabian-feichter.at/realms/reparieren-statt-wegwerfen-backoffice
       SPRING_AI_OPENAI_API-KEY: ${REPARIEREN_STATT_WEGWERFEN_BACKOFFICE_OPENAI_API_KEY:?missing}
       SPRING_AI_GOOGLE_GENAI_API-KEY: ${REPARIEREN_STATT_WEGWERFEN_BACKOFFICE_GOOGLE_GENAI_API_KEY:?missing}
+      LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_WEB_SOCKET_CONFIG: WARN
       THC_PATH: /actuator/health
     healthcheck:
       test: [ "CMD", "/workspace/health-check" ]
