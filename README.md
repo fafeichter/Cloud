@@ -14,6 +14,7 @@
 [Intro](#cloud) •
 [Repository Structure](#-repository-structure) •
 [Service Status](#-service-status) •
+[Security](#-security) •
 [License](#-license)
 
 </div>
@@ -54,7 +55,14 @@ Cloud/
 
 ---
 
+## 🔒 Security
+
+Please do not report security vulnerabilities through public GitHub issues.
+See the [`SECURITY.md`](SECURITY.md) file for details on how to report them.
+
+---
+
 ## 📄 License
 
 This project is licensed under the terms of the open-source license included in the repository.
-See the `LICENSE` file for details.
+See the [`LICENSE`](LICENSE) file for details.
